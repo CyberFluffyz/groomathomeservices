@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GroomAtHomeServices.com - In-Home Pet Grooming</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --sky-blue: #B7E6F6;
+      --soft-pink: #F6C2D6;
+      --coral: #F26B3E;
+      --near-black: #1A1A1A;
+      --dark-gray: #2F2F2F;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background-color: var(--sky-blue);
+      color: var(--near-black);
+      overflow-x: hidden;
+      line-height: 1.6;
+      /* For iframe embedding */
+      min-width: 320px;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+    }
+
+    /* Paw Pattern Background */
+    .paw-pattern {
+      background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20 15c2.5 0 4.5-2 4.5-4.5S22.5 6 20 6s-4.5 2-4.5 4.5 2 4.5 4.5 4.5zm10 0c2.5 0 4.5-2 4.5-4.5S32.5 6 30 6s-4.5 2-4.5 4.5 2 4.5 4.5 4.5zm-15 8c-2.5 0-4.5 2-4.5 4.5s2 4.5 4.5 4.5 4.5-2 4.5-4.5-2-4.5-4.5-4.5zm20 0c-2.5 0-4.5 2-4.5 4.5s2 4.5 4.5 4.5 4.5-2 4.5-4.5-2-4.5-4.5-4.5zM25 35c-6 0-11 4-11 9s5 9 11 9 11-4 11-9-5-9-11-9z' fill='%23000' fill-opacity='0.04' fill-rule='evenodd'/%3E%3C/svg%3E");
+    }
+
+    /* Bubbly Buttons */
+    .bubbly-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem 2rem;
+      font-weight: 700;
+      color: white;
+      background: var(--coral);
+      border: 3px solid var(--near-black);
+      border-radius: 999px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.125rem;
+      box-shadow: 0 8px 0 var(--near-black), 0 15px 20px rgba(0,0,0,0.2);
+      transform: translateY(0);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+    }
+
+    .bubbly-button:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 0 var(--near-black), 0 20px 30px rgba(0,0,0,0.25);
+    }
+
+    .bubbly-button:active {
+      transform: translateY(4px);
+      box-shadow: 0 4px 0 var(--near-black), 0 8px 10px rgba(0,0,0,0.15);
+    }
+
+    .bubbly-button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .bubbly-button-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem 2rem;
+      font-weight: 700;
+      color: var(--near-black);
+      background: white;
+      border: 3px solid var(--near-black);
+      border-radius: 999px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.125rem;
+      box-shadow: 0 8px 0 var(--near-black), 0 15px 20px rgba(0,0,0,0.2);
+      transform: translateY(0);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+    }
+
+    .bubbly-button-secondary:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 0 var(--near-black), 0 20px 30px rgba(0,0,0,0.25);
+    }
+
+    .bubbly-button-secondary:active {
+      transform: translateY(4px);
+      box-shadow: 0 4px 0 var(--near-black), 0 8px 10px rgba(0,0,0,0.15);
+    }
+
+    /* Cards */
+    .card-bubbly {
+      background: white;
+      border: 4px solid var(--near-black);
+      border-radius: 2rem;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.14);
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card-bubbly:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 24px 50px rgba(0,0,0,0.18);
+    }
+
+    .card-bubbly-pink {
+      background: var(--soft-pink);
+      border: 4px solid var(--near-black);
+      border-radius: 2rem;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.14);
+      overflow: hidden;
+    }
+
+    .card-bubbly-coral {
+      background: var(--coral);
+      border: 4px solid var(--near-black);
+      border-radius: 2rem;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.14);
+      overflow: hidden;
+    }
+
+    /* Sections */
+    .section-sky {
+      background-color: var(--sky-blue);
+      position: relative;
+    }
+
+    .section-pink {
+      background-color: var(--soft-pink);
+      position: relative;
+    }
+
+    /* Navigation */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 1rem;
+      background: rgba(183, 230, 246, 0.95);
+      backdrop-filter: blur(10px);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: white;
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      border: 3px solid var(--near-black);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .nav-logo svg {
+      width: 24px;
+      height: 24px;
+      color: var(--coral);
+    }
+
+    .nav-logo span {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--near-black);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .cart-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: white;
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      border: 3px solid var(--near-black);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .cart-btn svg {
+      width: 20px;
+      height: 20px;
+      color: var(--coral);
+    }
+
+    .cart-count {
+      font-weight: 700;
+      color: var(--near-black);
+    }
+
+    /* Price Tag */
+    .price-tag {
+      display: inline-block;
+      padding: 0.5rem 1rem;
+      font-weight: 700;
+      background: var(--coral);
+      color: white;
+      border: 2px solid var(--near-black);
+      border-radius: 999px;
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Badge */
+    .badge-popular {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: var(--coral);
+      color: white;
+      border: 2px solid var(--near-black);
+      border-radius: 999px;
+      font-family: 'Space Mono', monospace;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Step Icon */
+    .step-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--coral);
+      border: 3px solid var(--near-black);
+      margin: 0 auto 1rem;
+    }
+
+    .step-icon svg {
+      width: 28px;
+      height: 28px;
+      color: white;
+    }
+
+    /* Form Styles */
+    input, select, textarea {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      background: white;
+      border: 3px solid var(--near-black);
+      border-radius: 1rem;
+      font-family: 'Nunito', sans-serif;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      box-shadow: 0 0 0 4px rgba(242, 107, 62, 0.3);
+      border-color: var(--coral);
+    }
+
+    label {
+      display: block;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 500;
+      color: var(--near-black);
+      margin-bottom: 0.5rem;
+    }
+
+    /* Service Selection Button */
+    .service-select-btn {
+      display: block;
+      width: 100%;
+      padding: 1rem;
+      text-align: left;
+      background: white;
+      border: 3px solid var(--near-black);
+      border-radius: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .service-select-btn:hover {
+      border-color: var(--coral);
+    }
+
+    .service-select-btn.selected {
+      border-color: var(--coral);
+      background: rgba(242, 107, 62, 0.1);
+    }
+
+    /* Pet Type Button */
+    .pet-type-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.25rem;
+      background: white;
+      border: 3px solid var(--near-black);
+      border-radius: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .pet-type-btn:hover {
+      border-color: var(--coral);
+    }
+
+    .pet-type-btn.selected {
+      border-color: var(--coral);
+      background: rgba(242, 107, 62, 0.1);
+    }
+
+    /* Add-on Button */
+    .addon-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.5rem 0.875rem;
+      background: white;
+      border: 3px solid var(--near-black);
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      font-size: 0.8rem;
+    }
+
+    .addon-btn:hover {
+      border-color: var(--coral);
+    }
+
+    .addon-btn.selected {
+      background: var(--coral);
+      color: white;
+      border-color: var(--coral);
+    }
+
+    /* Animations */
+    @keyframes floating {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .floating {
+      animation: floating 3s ease-in-out infinite;
+    }
+
+    @keyframes pulse-gentle {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.02); }
+    }
+
+    .pulse-gentle {
+      animation: pulse-gentle 2.2s ease-in-out infinite;
+    }
+
+    /* Page Views */
+    .page-view {
+      display: none;
+      padding-top: 70px;
+    }
+
+    .page-view.active {
+      display: block;
+    }
+
+    /* Grid Layouts */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    @media (min-width: 768px) {
+      .grid-2 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      
+      .grid-3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    /* Utility Classes */
+    .text-center { text-align: center; }
+    .text-coral { color: var(--coral); }
+    .mb-2 { margin-bottom: 0.5rem; }
+    .mb-4 { margin-bottom: 1rem; }
+    .mb-6 { margin-bottom: 1.5rem; }
+    .mb-8 { margin-bottom: 2rem; }
+    .mt-4 { margin-top: 1rem; }
+    .mt-6 { margin-top: 1.5rem; }
+    .mt-8 { margin-top: 2rem; }
+    .p-4 { padding: 1rem; }
+    .p-6 { padding: 1.5rem; }
+    .p-8 { padding: 2rem; }
+    .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+    .py-8 { padding-top: 2rem; padding-bottom: 2rem; }
+    .py-12 { padding-top: 3rem; padding-bottom: 3rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-4 { gap: 1rem; }
+    .flex { display: flex; }
+    .flex-col { flex-direction: column; }
+    .items-center { align-items: center; }
+    .items-start { align-items: flex-start; }
+    .justify-center { justify-content: center; }
+    .justify-between { justify-content: space-between; }
+    .flex-wrap { flex-wrap: wrap; }
+    .space-y-2 > * + * { margin-top: 0.5rem; }
+    .space-y-4 > * + * { margin-top: 1rem; }
+    .w-full { width: 100%; }
+    .max-w-lg { max-width: 28rem; }
+    .max-w-md { max-width: 24rem; }
+    .max-w-4xl { max-width: 50rem; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .inline-block { display: inline-block; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .object-cover { object-fit: cover; }
+    .text-sm { font-size: 0.875rem; }
+    .text-lg { font-size: 1.125rem; }
+    .text-xl { font-size: 1.25rem; }
+    .text-2xl { font-size: 1.5rem; }
+    .text-3xl { font-size: 1.875rem; }
+    .text-4xl { font-size: 2rem; }
+    .font-bold { font-weight: 700; }
+    .font-semibold { font-weight: 600; }
+    .leading-tight { line-height: 1.25; }
+    .leading-relaxed { line-height: 1.625; }
+    .italic { font-style: italic; }
+    .text-white { color: white; }
+    .sticky { position: sticky; }
+    .top-20 { top: 5rem; }
+    .border-t-2 { border-top: 2px solid var(--near-black); }
+    .pt-4 { padding-top: 1rem; }
+    .overflow-hidden { overflow: hidden; }
+    .relative { position: relative; }
+    .hidden { display: none; }
+
+    /* Back button */
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--near-black);
+      text-decoration: none;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      transition: color 0.3s ease;
+    }
+
+    .back-btn:hover {
+      color: var(--coral);
+    }
+
+    /* Cart item */
+    .cart-item {
+      border: 2px solid var(--near-black);
+      border-radius: 1rem;
+      padding: 1rem;
+    }
+
+    .remove-btn {
+      color: #ef4444;
+      font-size: 0.875rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    /* Hero specific */
+    .hero-section {
+      min-height: calc(100vh - 70px);
+      display: flex;
+      align-items: center;
+      padding: 2rem 0;
+    }
+
+    .hero-image {
+      width: 100%;
+      height: 350px;
+      object-fit: cover;
+    }
+
+    @media (min-width: 768px) {
+      .hero-image {
+        height: 450px;
+      }
+    }
+
+    /* Image hover */
+    .img-hover-zoom {
+      overflow: hidden;
+    }
+
+    .img-hover-zoom img {
+      transition: transform 0.5s ease;
+    }
+
+    .img-hover-zoom:hover img {
+      transform: scale(1.05);
+    }
+
+    /* Scrollbar for iframe */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--sky-blue);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--coral);
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav>
+    <div class="nav-container">
+      <a href="#" class="nav-logo" onclick="showView('home'); return false;">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C10.9 2 10 2.9 10 4C10 5.1 10.9 6 12 6C13.1 6 14 5.1 14 4C14 2.9 13.1 2 12 2ZM6 5C4.9 5 4 5.9 4 7C4 8.1 4.9 9 6 9C7.1 9 8 8.1 8 7C8 5.9 7.1 5 6 5ZM18 5C16.9 5 16 5.9 16 7C16 8.1 16.9 9 18 9C19.1 9 20 8.1 20 7C20 5.9 19.1 5 18 5ZM12 8C9.5 8 7.2 9.2 6 11.2V15.5C6 16.9 7.1 18 8.5 18C9.2 18 9.8 17.7 10.3 17.3L12 20L13.7 17.3C14.2 17.7 14.8 18 15.5 18C16.9 18 18 16.9 18 15.5V11.2C16.8 9.2 14.5 8 12 8Z"/></svg>
+        <span>GroomAtHome</span>
+      </a>
+      <div class="nav-actions">
+        <a href="#" id="cartBtn" class="cart-btn hidden" onclick="showView('checkout'); return false;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="cart-count" id="cartCount">0</span>
+        </a>
+        <button class="bubbly-button" style="padding: 0.6rem 1.25rem; font-size: 0.9rem;" onclick="showView('booking')">Book Now</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HOME PAGE -->
+  <div id="homeView" class="page-view active">
+    <!-- Hero Section -->
+    <section class="section-sky paw-pattern hero-section">
+      <div class="container">
+        <div class="grid-2" style="align-items: center;">
+          <div class="card-bubbly img-hover-zoom">
+            <img src="https://images.unsplash.com/photo-1581888227599-779811939961?w=800&h=600&fit=crop" alt="Happy dog being groomed" class="hero-image">
+          </div>
+          <div style="padding: 1rem 0;">
+            <h1 class="text-4xl mb-4" style="line-height: 1.2;">
+              IN-HOME PET<br><span class="text-coral">GROOMING</span>
+            </h1>
+            <p class="text-lg mb-6" style="color: var(--dark-gray);">
+              Full-service spa day in your living room. No crates. No car rides. Just happy pets.
+            </p>
+            <button class="bubbly-button" style="margin-bottom: 1rem;" onclick="showView('booking')">
+              Book an Appointment
+              <svg style="width: 20px; height: 20px; margin-left: 0.5rem;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+            <div class="card-bubbly-pink p-4" style="display: inline-block;">
+              <div style="display: flex; align-items: center; gap: 0.5rem;">
+                <svg style="width: 20px; height: 20px;" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+                <span style="font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 0.9rem;">Same-day availability</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section class="section-sky paw-pattern py-8">
+      <div class="container">
+        <div class="grid-2" style="align-items: center;">
+          <div class="card-bubbly p-6">
+            <h2 class="text-3xl mb-4">
+              GROOMING CAN BE<br><span class="text-coral">STRESSFUL</span>
+            </h2>
+            <p style="color: var(--dark-gray);">
+              Car rides. Waiting rooms. Loud dryers. For many pets, the salon feels overwhelming—and for owners, it's a time-consuming chore.
+            </p>
+          </div>
+          <div class="card-bubbly img-hover-zoom">
+            <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=800&h=500&fit=crop" alt="Anxious dog" style="width: 100%; height: 300px; object-fit: cover;">
+          </div>
+        </div>
+        <div class="card-bubbly-coral p-4 mt-6" style="max-width: 300px; margin-left: auto; margin-right: auto; text-align: center;">
+          <span style="font-family: 'Fredoka', sans-serif; font-weight: 700; color: white;">We designed a calmer way.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Solution Section -->
+    <section class="section-sky paw-pattern py-8">
+      <div class="container">
+        <div class="grid-2" style="align-items: center;">
+          <div class="card-bubbly img-hover-zoom" style="order: 2;">
+            <img src="https://images.unsplash.com/photo-1601758228041-f3b2795255f1?w=800&h=500&fit=crop" alt="In-home grooming" style="width: 100%; height: 300px; object-fit: cover;">
+          </div>
+          <div class="card-bubbly p-6" style="order: 1;">
+            <h2 class="text-3xl mb-4">
+              WE COME TO<br><span class="text-coral">YOUR HOME</span>
+            </h2>
+            <p style="color: var(--dark-gray);">
+              I bring all the professional grooming equipment to your home. Your pet gets one-on-one attention in the comfort of their familiar environment.
+            </p>
+          </div>
+        </div>
+        <div class="card-bubbly-pink p-4 mt-6" style="max-width: 300px; margin-left: auto; margin-right: auto; text-align: center;">
+          <span style="font-family: 'Fredoka', sans-serif; font-weight: 700;">Clean, calm, and stress-free.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="section-sky paw-pattern py-8">
+      <div class="container">
+        <div class="text-center mb-6">
+          <h2 class="text-3xl mb-2">How It <span class="text-coral">Works</span></h2>
+          <p style="color: var(--dark-gray);">Book in minutes. We handle the rest.</p>
+        </div>
+        <div class="grid-3">
+          <div class="card-bubbly p-6 text-center">
+            <div class="step-icon floating">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            </div>
+            <h3 class="text-xl mb-2">Book Online</h3>
+            <p style="color: var(--dark-gray); font-size: 0.9rem;">Pick a date, time, and service.</p>
+          </div>
+          <div class="card-bubbly p-6 text-center">
+            <div class="step-icon floating" style="animation-delay: 0.5s;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            </div>
+            <h3 class="text-xl mb-2">We Come to You</h3>
+            <p style="color: var(--dark-gray); font-size: 0.9rem;">I arrive with all equipment.</p>
+          </div>
+          <div class="card-bubbly p-6 text-center">
+            <div class="step-icon floating" style="animation-delay: 1s;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </div>
+            <h3 class="text-xl mb-2">Groom & Relax</h3>
+            <p style="color: var(--dark-gray); font-size: 0.9rem;">Happy pet, no travel stress.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section-sky paw-pattern py-8">
+      <div class="container">
+        <div class="mb-6">
+          <h2 class="text-3xl mb-2">Our <span class="text-coral">Services</span></h2>
+          <p style="color: var(--dark-gray);">Full grooming menu for your furry friends</p>
+        </div>
+        <div class="grid-2">
+          <div class="card-bubbly">
+            <img src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?w=600&h=300&fit=crop" alt="Bath and Brush" style="width: 100%; height: 180px; object-fit: cover;">
+            <div class="p-4">
+              <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.5rem;">
+                <h3 class="text-xl">Bath & Brush</h3>
+                <span class="price-tag" style="font-size: 0.8rem;">$55</span>
+              </div>
+              <p style="color: var(--dark-gray); font-size: 0.9rem; margin-bottom: 1rem;">Shampoo, conditioner, blow dry, and brush-out.</p>
+              <button class="bubbly-button-secondary w-full" style="padding: 0.75rem; font-size: 1rem;" onclick="selectServiceAndBook('bath-brush')">Book This</button>
+            </div>
+          </div>
+          <div class="card-bubbly">
+            <div style="position: relative;">
+              <img src="https://images.unsplash.com/photo-1591946614720-90a587da4a36?w=600&h=300&fit=crop" alt="Full Groom" style="width: 100%; height: 180px; object-fit: cover;">
+              <div class="badge-popular" style="position: absolute; top: 0.5rem; right: 0.5rem;">Most Popular</div>
+            </div>
+            <div class="p-4">
+              <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.5rem;">
+                <h3 class="text-xl">Full Groom</h3>
+                <span class="price-tag" style="font-size: 0.8rem;">$75</span>
+              </div>
+              <p style="color: var(--dark-gray); font-size: 0.9rem; margin-bottom: 1rem;">Complete haircut plus bath service.</p>
+              <button class="bubbly-button w-full" style="padding: 0.75rem; font-size: 1rem;" onclick="selectServiceAndBook('full-groom')">Book This</button>
+            </div>
+          </div>
+          <div class="card-bubbly">
+            <img src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?w=600&h=300&fit=crop" alt="Nail and Paw Care" style="width: 100%; height: 180px; object-fit: cover;">
+            <div class="p-4">
+              <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.5rem;">
+                <h3 class="text-xl">Nail & Paw Care</h3>
+                <span class="price-tag" style="font-size: 0.8rem;">$35</span>
+              </div>
+              <p style="color: var(--dark-gray); font-size: 0.9rem; margin-bottom: 1rem;">Nail trim, paw pad cleaning, sanitary trim.</p>
+              <button class="bubbly-button-secondary w-full" style="padding: 0.75rem; font-size: 1rem;" onclick="selectServiceAndBook('nail-paw')">Book This</button>
+            </div>
+          </div>
+          <div class="card-bubbly">
+            <img src="https://images.unsplash.com/photo-1600804340584-c7db2eacf0bf?w=600&h=300&fit=crop" alt="Puppy Package" style="width: 100%; height: 180px; object-fit: cover;">
+            <div class="p-4">
+              <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.5rem;">
+                <h3 class="text-xl">Puppy Package</h3>
+                <span class="price-tag" style="font-size: 0.8rem;">$45</span>
+              </div>
+              <p style="color: var(--dark-gray); font-size: 0.9rem; margin-bottom: 1rem;">Gentle introduction for puppies under 6 months.</p>
+              <button class="bubbly-button-secondary w-full" style="padding: 0.75rem; font-size: 1rem;" onclick="selectServiceAndBook('puppy-package')">Book This</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="section-sky paw-pattern py-8">
+      <div class="container">
+        <div class="grid-2" style="align-items: center;">
+          <div class="card-bubbly">
+            <img src="https://images.unsplash.com/photo-1601758124096-1fd661873b95?w=600&h=400&fit=crop" alt="Happy pet owner" style="width: 100%; height: 300px; object-fit: cover;">
+          </div>
+          <div class="card-bubbly p-6">
+            <h2 class="text-3xl mb-4">
+              LOVED BY PETS<br><span class="text-coral">(AND PEOPLE)</span>
+            </h2>
+            <div style="display: flex; gap: 0.25rem; margin-bottom: 1rem;">
+              <svg style="width: 20px; height: 20px; color: var(--coral); fill: var(--coral);" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg style="width: 20px; height: 20px; color: var(--coral); fill: var(--coral);" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg style="width: 20px; height: 20px; color: var(--coral); fill: var(--coral);" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg style="width: 20px; height: 20px; color: var(--coral); fill: var(--coral);" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg style="width: 20px; height: 20px; color: var(--coral); fill: var(--coral);" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+            <blockquote style="font-style: italic; color: var(--dark-gray); margin-bottom: 1rem;">
+              "My dog used to hate grooming. Now he gets excited when the groomer arrives. Friendly, fast, and spotless."
+            </blockquote>
+            <cite style="font-family: 'Fredoka', sans-serif; font-weight: 600; font-style: normal;">— Maya R., dog mom to Cooper</cite>
+          </div>
+        </div>
+        <div class="card-bubbly-pink p-4 mt-6">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1rem;">
+            <div style="display: flex; align-items: center; gap: 0.5rem;">
+              <svg style="width: 16px; height: 16px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+              <span style="font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 0.9rem;">Insured</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 0.5rem;">
+              <svg style="width: 16px; height: 16px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+              <span style="font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 0.9rem;">Background-checked</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 0.5rem;">
+              <svg style="width: 16px; height: 16px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+              <span style="font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 0.9rem;">5-star rated</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="section-sky paw-pattern py-8">
+      <div class="container">
+        <div class="text-center mb-6">
+          <h2 class="text-3xl mb-2">Simple, <span class="text-coral">Transparent</span> Pricing</h2>
+          <p style="color: var(--dark-gray);">No hidden fees. No upsells.</p>
+        </div>
+        <div class="grid-3">
+          <div class="card-bubbly p-6">
+            <h3 class="text-xl mb-2">Bath & Tidy</h3>
+            <div style="display: flex; align-items: baseline; gap: 0.25rem; margin-bottom: 1rem;">
+              <span class="text-3xl font-bold text-coral">$55</span>
+              <span style="color: var(--dark-gray); font-size: 0.9rem;">/visit</span>
+            </div>
+            <ul style="list-style: none; margin-bottom: 1.5rem;">
+              <li style="display: flex; align-items: center; gap: 0.5rem; color: var(--dark-gray); font-size: 0.9rem; margin-bottom: 0.5rem;"><svg style="width: 16px; height: 16px; color: var(--coral);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Shampoo & conditioner</li>
+              <li style="display: flex; align-items: center; gap: 0.5rem; color: var(--dark-gray); font-size: 0.9rem; margin-bottom: 0.5rem;"><svg style="width: 16px; height: 16px; color: var(--coral);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Blow dry</li>
+              <li style="display: flex; align-items: center; gap: 0.5rem; color: var(--dark-gray); font-size: 0.9rem; margin-bottom: 0.5rem;"><svg style="width: 16px; height: 16px; color: var(--coral);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Brush-out</li>
+              <li style="display: flex; align-items: center; gap: 0.5rem; color: var(--dark-gray); font-size: 0.9rem;"><svg style="width: 16px; height: 16px; color: var(--coral);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Nail trim</li>
+            </ul>
+            <button class="bubbly-button-secondary w-full" style="padding: 0.75rem; font-size: 1rem;" onclick="showView('booking')">Book Now</button>
+          </div>
+          <div class="card-bubbly p-6" style="box-shadow: 0 0 0 4px var(--coral), 0 18px 40px rgba(0,0,0,0.14);">
+            <div class="badge-popular mb-2">Most Popular</div>
+            <h3 class="text-xl mb-2">Full Groom</h3>
+            <div style="display: flex; align-items: baseline; gap: 0.25rem; margin-bottom: 1rem;">
+              <span class="text-3xl font-bold text-coral">$75</span>
+              <span style="color: var(--dark-gray); font-size: 0.9rem;">/visit</span>
+            </div>
+            <ul style="list-style: none; margin-bottom: 1.5rem;">
+              <li style="display: flex; align-items: center; gap: 0.5rem; color: var(--dark-gray); font-size: 0.9rem; margin-bottom: 0.5rem;"><svg style="width: 16px; height: 16px; color: var(--coral);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Everything in Bath & Tidy</li>
+              <li style="display: flex; align-items: center; gap: 0.5rem; color: var(--dark-gray); font-size: 0.9rem; margin-bottom: 0.5rem;"><svg style="width: 16px; height: 16px; color: var(--coral);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Full haircut</li>
+              <li style="display: flex; align-items: center; gap: 0.5rem; color: var(--dark-gray); font-size: 0.9rem; margin-bottom: 0.5rem;"><svg style="width: 16px; height: 16px; color: var(--coral);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Styling</li>
+              <li style="display: flex; align-items: center; gap: 0.5rem; color: var(--dark-gray); font-size: 0.9rem;"><svg style="width: 16px; height: 16px; color: var(--coral);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Ear cleaning</li>
+            </ul>
+            <button class="bubbly-button w-full" style="padding: 0.75rem; font-size: 1rem;" onclick="showView('booking')">Book Now</button>
+          </div>
+          <div class="card-bubbly p-6">
+            <h3 class="text-xl mb-2">Puppy Package</h3>
+            <div style="display: flex; align-items: baseline; gap: 0.25rem; margin-bottom: 1rem;">
+              <span class="text-3xl font-bold text-coral">$45</span>
+              <span style="color: var(--dark-gray); font-size: 0.9rem;">/visit</span>
+            </div>
+            <ul style="list-style: none; margin-bottom: 1.5rem;">
+              <li style="display: flex; align-items: center; gap: 0.5rem; color: var(--dark-gray); font-size: 0.9rem; margin-bottom: 0.5rem;"><svg style="width: 16px; height: 16px; color: var(--coral);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Gentle introduction</li>
+              <li style="display: flex; align-items: center; gap: 0.5rem; color: var(--dark-gray); font-size: 0.9rem; margin-bottom: 0.5rem;"><svg style="width: 16px; height: 16px; color: var(--coral);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Bath</li>
+              <li style="display: flex; align-items: center; gap: 0.5rem; color: var(--dark-gray); font-size: 0.9rem; margin-bottom: 0.5rem;"><svg style="width: 16px; height: 16px; color: var(--coral);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Light trim</li>
+              <li style="display: flex; align-items: center; gap: 0.5rem; color: var(--dark-gray); font-size: 0.9rem;"><svg style="width: 16px; height: 16px; color: var(--coral);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Paw care</li>
+            </ul>
+            <button class="bubbly-button-secondary w-full" style="padding: 0.75rem; font-size: 1rem;" onclick="showView('booking')">Book Now</button>
+          </div>
+        </div>
+        <div class="mt-8">
+          <h3 class="text-xl text-center mb-4">Add-Ons</h3>
+          <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem;">
+            <div class="card-bubbly px-4 py-2" style="display: flex; align-items: center; gap: 0.5rem;">
+              <svg style="width: 16px; height: 16px; color: var(--coral);" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+              <span style="font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 0.9rem;">Nail Grinding</span>
+              <span class="price-tag" style="font-size: 0.75rem; padding: 0.2rem 0.5rem;">+$10</span>
+            </div>
+            <div class="card-bubbly px-4 py-2" style="display: flex; align-items: center; gap: 0.5rem;">
+              <svg style="width: 16px; height: 16px; color: var(--coral);" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+              <span style="font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 0.9rem;">De-shedding</span>
+              <span class="price-tag" style="font-size: 0.75rem; padding: 0.2rem 0.5rem;">+$15</span>
+            </div>
+            <div class="card-bubbly px-4 py-2" style="display: flex; align-items: center; gap: 0.5rem;">
+              <svg style="width: 16px; height: 16px; color: var(--coral);" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+              <span style="font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 0.9rem;">Teeth Brushing</span>
+              <span class="price-tag" style="font-size: 0.75rem; padding: 0.2rem 0.5rem;">+$8</span>
+            </div>
+            <div class="card-bubbly px-4 py-2" style="display: flex; align-items: center; gap: 0.5rem;">
+              <svg style="width: 16px; height: 16px; color: var(--coral);" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+              <span style="font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 0.9rem;">Spa Treatment</span>
+              <span class="price-tag" style="font-size: 0.75rem; padding: 0.2rem 0.5rem;">+$20</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer Section -->
+    <section class="section-pink paw-pattern py-8">
+      <div class="container">
+        <div class="grid-2" style="align-items: center;">
+          <div class="card-bubbly p-6">
+            <h2 class="text-3xl mb-4">
+              READY WHEN<br><span class="text-coral">YOU ARE</span>
+            </h2>
+            <p class="mb-6" style="color: var(--dark-gray);">
+              Book today—or send a message and we'll reply within the hour.
+            </p>
+            <button class="bubbly-button pulse-gentle mb-6" onclick="showView('booking')">Book Now</button>
+            <div class="space-y-3">
+              <div style="display: flex; align-items: center; gap: 0.5rem;">
+                <svg style="width: 18px; height: 18px; color: var(--coral);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                <span style="color: var(--dark-gray);">(289) 544-3231</span>
+              </div>
+              <div style="display: flex; align-items: center; gap: 0.5rem;">
+                <svg style="width: 18px; height: 18px; color: var(--coral);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                <span style="color: var(--dark-gray);">hello@groomathomeservices.com</span>
+              </div>
+              <div style="display: flex; align-items: center; gap: 0.5rem;">
+                <svg style="width: 18px; height: 18px; color: var(--coral);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <span style="color: var(--dark-gray);">Mon–Sat: 8am–6pm</span>
+              </div>
+            </div>
+          </div>
+          <div class="card-bubbly">
+            <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=600&h=400&fit=crop" alt="Cat being groomed" style="width: 100%; height: 300px; object-fit: cover;">
+          </div>
+        </div>
+        <div class="mt-8 text-center">
+          <p style="color: var(--dark-gray); font-family: 'Fredoka', sans-serif; font-size: 0.9rem;">© 2026 GroomAtHomeServices.com. All rights reserved.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- BOOKING PAGE -->
+  <div id="bookingView" class="page-view">
+    <div class="section-sky paw-pattern" style="min-height: calc(100vh - 70px); padding: 1rem 0;">
+      <div class="container max-w-4xl">
+        <a href="#" class="back-btn" onclick="showView('home'); return false;">
+          <svg style="width: 18px; height: 18px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+          Back to Home
+        </a>
+        <div class="card-bubbly p-6">
+          <h1 class="text-3xl mb-2">Book Your <span class="text-coral">Appointment</span></h1>
+          <p class="mb-6" style="color: var(--dark-gray);">Fill in the details and we'll confirm your spot</p>
+          <form id="bookingForm">
+            <!-- Service Selection -->
+            <div class="mb-4">
+              <label>Select Service *</label>
+              <div class="grid-2" style="gap: 0.75rem;">
+                <button type="button" class="service-select-btn" data-service="bath-brush" data-price="55" onclick="selectService(this)">
+                  <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.25rem;">
+                    <span style="font-family: 'Fredoka', sans-serif; font-weight: 700;">Bath & Brush</span>
+                    <span class="price-tag" style="font-size: 0.75rem; padding: 0.2rem 0.5rem;">$55</span>
+                  </div>
+                  <p style="color: var(--dark-gray); font-size: 0.8rem;">Shampoo, conditioner, blow dry, brush-out</p>
+                </button>
+                <button type="button" class="service-select-btn" data-service="full-groom" data-price="75" onclick="selectService(this)">
+                  <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.25rem;">
+                    <span style="font-family: 'Fredoka', sans-serif; font-weight: 700;">Full Groom</span>
+                    <span class="price-tag" style="font-size: 0.75rem; padding: 0.2rem 0.5rem;">$75</span>
+                  </div>
+                  <p style="color: var(--dark-gray); font-size: 0.8rem;">Complete haircut plus bath service</p>
+                </button>
+                <button type="button" class="service-select-btn" data-service="nail-paw" data-price="35" onclick="selectService(this)">
+                  <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.25rem;">
+                    <span style="font-family: 'Fredoka', sans-serif; font-weight: 700;">Nail & Paw Care</span>
+                    <span class="price-tag" style="font-size: 0.75rem; padding: 0.2rem 0.5rem;">$35</span>
+                  </div>
+                  <p style="color: var(--dark-gray); font-size: 0.8rem;">Nail trim, paw pad cleaning, sanitary trim</p>
+                </button>
+                <button type="button" class="service-select-btn" data-service="puppy-package" data-price="45" onclick="selectService(this)">
+                  <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.25rem;">
+                    <span style="font-family: 'Fredoka', sans-serif; font-weight: 700;">Puppy Package</span>
+                    <span class="price-tag" style="font-size: 0.75rem; padding: 0.2rem 0.5rem;">$45</span>
+                  </div>
+                  <p style="color: var(--dark-gray); font-size: 0.8rem;">Gentle introduction for puppies under 6 months</p>
+                </button>
+              </div>
+            </div>
+
+            <!-- Pet Info -->
+            <div class="grid-2 mb-4" style="gap: 1rem;">
+              <div>
+                <label>Your Name *</label>
+                <input type="text" id="ownerName" placeholder="John Doe" required>
+              </div>
+              <div>
+                <label>Pet's Name *</label>
+                <input type="text" id="petName" placeholder="Buddy" required>
+              </div>
+            </div>
+
+            <!-- Address -->
+            <div class="mb-4">
+              <label>Your Address *</label>
+              <input type="text" id="address" placeholder="123 Main Street, City, Province" required>
+            </div>
+
+            <!-- Pet Type -->
+            <div class="mb-4">
+              <label>Pet Type *</label>
+              <div style="display: flex; gap: 0.75rem;">
+                <button type="button" class="pet-type-btn selected" data-pet="dog" onclick="selectPetType(this)">
+                  <svg style="width: 20px; height: 20px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 5.172C10 3.782 8.423 2.679 6.5 3c-2.823.47-4.113 6.006-4 7 .08.703 1.725 1.722 3.656 1 1.261-.472 1.855-1.24 2.344-2.5M14.267 5.172c0-1.39 1.577-2.493 3.5-2.172 2.823.47 4.113 6.006 4 7-.08.703-1.725 1.722-3.656 1-1.261-.472-1.855-1.24-2.344-2.5M8 14v.5M16 14v.5M11 20h2c2.5 0 4-1.5 4-4v-2.5c0-2.5-1.5-4-4-4h-2c-2.5 0-4 1.5-4 4V16c0 2.5 1.5 4 4 4z"/></svg>
+                  <span>Dog</span>
+                </button>
+                <button type="button" class="pet-type-btn" data-pet="cat" onclick="selectPetType(this)">
+                  <svg style="width: 20px; height: 20px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5c.67 0 1.35.09 2 .26 1.78-2 5.03-2.84 6.42-2.26 1.4.58-.42 7-.42 7 .57 1.07 1 2.24 1 3.44C21 17.9 16.97 21 12 21s-9-3.1-9-7.56c0-1.25.5-2.4 1-3.44 0 0-1.89-6.42-.5-7 1.39-.58 4.72.23 6.5 2.23A9.04 9.04 0 0 1 12 5z"/></svg>
+                  <span>Cat</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Date & Time -->
+            <div class="grid-2 mb-4" style="gap: 1rem;">
+              <div>
+                <label>Preferred Date *</label>
+                <input type="date" id="date" required>
+              </div>
+              <div>
+                <label>Preferred Time *</label>
+                <select id="time" required>
+                  <option value="">Select a time</option>
+                  <option value="8:00 AM">8:00 AM</option>
+                  <option value="9:00 AM">9:00 AM</option>
+                  <option value="10:00 AM">10:00 AM</option>
+                  <option value="11:00 AM">11:00 AM</option>
+                  <option value="12:00 PM">12:00 PM</option>
+                  <option value="1:00 PM">1:00 PM</option>
+                  <option value="2:00 PM">2:00 PM</option>
+                  <option value="3:00 PM">3:00 PM</option>
+                  <option value="4:00 PM">4:00 PM</option>
+                  <option value="5:00 PM">5:00 PM</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Notes -->
+            <div class="mb-4">
+              <label>Special Notes (Optional)</label>
+              <textarea id="notes" rows="2" placeholder="Any allergies, special needs, or requests..."></textarea>
+            </div>
+
+            <!-- Add-ons -->
+            <div class="mb-4">
+              <label>Add-Ons</label>
+              <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+                <button type="button" class="addon-btn" data-addon="nail-grind" data-price="10" onclick="toggleAddon(this)">
+                  <svg style="width: 14px; height: 14px;" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+                  <span>Nail Grinding</span>
+                  <span>+$10</span>
+                </button>
+                <button type="button" class="addon-btn" data-addon="de-shed" data-price="15" onclick="toggleAddon(this)">
+                  <svg style="width: 14px; height: 14px;" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+                  <span>De-shedding</span>
+                  <span>+$15</span>
+                </button>
+                <button type="button" class="addon-btn" data-addon="teeth" data-price="8" onclick="toggleAddon(this)">
+                  <svg style="width: 14px; height: 14px;" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+                  <span>Teeth Brushing</span>
+                  <span>+$8</span>
+                </button>
+                <button type="button" class="addon-btn" data-addon="spa" data-price="20" onclick="toggleAddon(this)">
+                  <svg style="width: 14px; height: 14px;" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+                  <span>Spa Treatment</span>
+                  <span>+$20</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Submit -->
+            <button type="submit" class="bubbly-button w-full">
+              Add to Cart & Checkout
+              <svg style="width: 20px; height: 20px; margin-left: 0.5rem;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHECKOUT PAGE -->
+  <div id="checkoutView" class="page-view">
+    <div class="section-sky paw-pattern" style="min-height: calc(100vh - 70px); padding: 1rem 0;">
+      <div class="container max-w-4xl">
+        <a href="#" class="back-btn" onclick="showView('booking'); return false;">
+          <svg style="width: 18px; height: 18px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+          Back to Booking
+        </a>
+        <div class="grid-2" style="gap: 1rem;">
+          <!-- Cart Items -->
+          <div style="grid-column: span 2;">
+            <div class="card-bubbly p-4">
+              <h2 class="text-2xl mb-4">Your <span class="text-coral">Appointments</span></h2>
+              <div id="cartItems">
+                <div class="text-center py-6">
+                  <svg style="width: 48px; height: 48px; color: var(--dark-gray); margin: 0 auto 0.5rem;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                  <p style="color: var(--dark-gray);">Your cart is empty</p>
+                  <button class="bubbly-button mt-3" style="padding: 0.75rem 1.5rem; font-size: 1rem;" onclick="showView('booking')">Book an Appointment</button>
+                </div>
+              </div>
+            </div>
+            <button id="bookAnotherBtn" class="bubbly-button-secondary w-full hidden mt-3" style="padding: 0.75rem; font-size: 1rem;" onclick="showView('booking')">
+              <svg style="width: 18px; height: 18px; margin-right: 0.5rem;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 5.172C10 3.782 8.423 2.679 6.5 3c-2.823.47-4.113 6.006-4 7 .08.703 1.725 1.722 3.656 1 1.261-.472 1.855-1.24 2.344-2.5M14.267 5.172c0-1.39 1.577-2.493 3.5-2.172 2.823.47 4.113 6.006 4 7-.08.703-1.725 1.722-3.656 1-1.261-.472-1.855-1.24-2.344-2.5M8 14v.5M16 14v.5M11 20h2c2.5 0 4-1.5 4-4v-2.5c0-2.5-1.5-4-4-4h-2c-2.5 0-4 1.5-4 4V16c0 2.5 1.5 4 4 4z"/></svg>
+              Book Another Pet
+            </button>
+          </div>
+
+          <!-- Summary -->
+          <div>
+            <div class="card-bubbly p-4 sticky top-20">
+              <h3 class="text-lg mb-3">Order Summary</h3>
+              <div class="space-y-2 mb-3">
+                <div style="display: flex; justify-content: space-between; color: var(--dark-gray); font-size: 0.9rem;">
+                  <span>Services</span>
+                  <span id="servicesTotal">$0</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; color: var(--dark-gray); font-size: 0.9rem;">
+                  <span>Add-ons</span>
+                  <span id="addonsTotal">$0</span>
+                </div>
+              </div>
+              <div class="border-t-2 pt-3 mb-4">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                  <span style="font-family: 'Fredoka', sans-serif; font-weight: 700;">Total</span>
+                  <span id="grandTotal" class="text-2xl font-bold text-coral">$0</span>
+                </div>
+              </div>
+              <button id="confirmBtn" class="bubbly-button w-full" style="padding: 0.75rem; font-size: 1rem;" onclick="confirmBooking()" disabled>Confirm Booking</button>
+              <p class="text-center mt-3" style="color: var(--dark-gray); font-size: 0.8rem;">No payment required now. Pay after service.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // State
+    let cart = [];
+    let selectedService = null;
+    let selectedAddons = [];
+
+    // Services data
+    const services = {
+      'bath-brush': { name: 'Bath & Brush', price: 55, image: 'https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?w=200&h=200&fit=crop' },
+      'full-groom': { name: 'Full Groom', price: 75, image: 'https://images.unsplash.com/photo-1591946614720-90a587da4a36?w=200&h=200&fit=crop' },
+      'nail-paw': { name: 'Nail & Paw Care', price: 35, image: 'https://images.unsplash.com/photo-1583337130417-3346a1be7dee?w=200&h=200&fit=crop' },
+      'puppy-package': { name: 'Puppy Package', price: 45, image: 'https://images.unsplash.com/photo-1600804340584-c7db2eacf0bf?w=200&h=200&fit=crop' }
+    };
+
+    const addonPrices = {
+      'nail-grind': 10,
+      'de-shed': 15,
+      'teeth': 8,
+      'spa': 20
+    };
+
+    // Set minimum date to today
+    document.getElementById('date').min = new Date().toISOString().split('T')[0];
+
+    // View navigation
+    function showView(view) {
+      document.querySelectorAll('.page-view').forEach(v => v.classList.remove('active'));
+      document.getElementById(view + 'View').classList.add('active');
+      window.scrollTo(0, 0);
+      
+      if (view === 'checkout') {
+        renderCart();
+      }
+    }
+
+    // Select service
+    function selectService(btn) {
+      document.querySelectorAll('.service-select-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      selectedService = {
+        id: btn.dataset.service,
+        name: services[btn.dataset.service].name,
+        price: parseInt(btn.dataset.price)
+      };
+    }
+
+    // Select pet type
+    function selectPetType(btn) {
+      document.querySelectorAll('.pet-type-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+    }
+
+    // Toggle addon
+    function toggleAddon(btn) {
+      btn.classList.toggle('selected');
+      const addon = btn.dataset.addon;
+      if (btn.classList.contains('selected')) {
+        selectedAddons.push(addon);
+      } else {
+        selectedAddons = selectedAddons.filter(a => a !== addon);
+      }
+    }
+
+    // Pre-select service from home page
+    function selectServiceAndBook(serviceId) {
+      selectedService = {
+        id: serviceId,
+        name: services[serviceId].name,
+        price: services[serviceId].price
+      };
+      showView('booking');
+      setTimeout(() => {
+        document.querySelectorAll('.service-select-btn').forEach(btn => {
+          if (btn.dataset.service === serviceId) {
+            btn.classList.add('selected');
+          }
+        });
+      }, 100);
+    }
+
+    // Form submission
+    document.getElementById('bookingForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      if (!selectedService) {
+        alert('Please select a service');
+        return;
+      }
+
+      const ownerName = document.getElementById('ownerName').value;
+      const petName = document.getElementById('petName').value;
+      const address = document.getElementById('address').value;
+      const petType = document.querySelector('.pet-type-btn.selected').dataset.pet;
+      const date = document.getElementById('date').value;
+      const time = document.getElementById('time').value;
+      const notes = document.getElementById('notes').value;
+
+      const item = {
+        service: selectedService,
+        ownerName,
+        petName,
+        address,
+        petType,
+        date,
+        time,
+        notes,
+        addons: [...selectedAddons]
+      };
+
+      cart.push(item);
+      updateCartUI();
+      showView('checkout');
+      
+      // Reset form
+      this.reset();
+      document.querySelectorAll('.service-select-btn').forEach(b => b.classList.remove('selected'));
+      document.querySelectorAll('.addon-btn').forEach(b => b.classList.remove('selected'));
+      selectedService = null;
+      selectedAddons = [];
+    });
+
+    // Update cart UI
+    function updateCartUI() {
+      const cartBtn = document.getElementById('cartBtn');
+      const cartCount = document.getElementById('cartCount');
+      
+      if (cart.length > 0) {
+        cartBtn.classList.remove('hidden');
+        cartCount.textContent = cart.length;
+      } else {
+        cartBtn.classList.add('hidden');
+      }
+    }
+
+    // Render cart
+    function renderCart() {
+      const cartItemsDiv = document.getElementById('cartItems');
+      const bookAnotherBtn = document.getElementById('bookAnotherBtn');
+      const confirmBtn = document.getElementById('confirmBtn');
+
+      if (cart.length === 0) {
+        cartItemsDiv.innerHTML = `
+          <div class="text-center py-6">
+            <svg style="width: 48px; height: 48px; color: var(--dark-gray); margin: 0 auto 0.5rem;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            <p style="color: var(--dark-gray);">Your cart is empty</p>
+            <button class="bubbly-button mt-3" style="padding: 0.75rem 1.5rem; font-size: 1rem;" onclick="showView('booking')">Book an Appointment</button>
+          </div>
+        `;
+        bookAnotherBtn.classList.add('hidden');
+        confirmBtn.disabled = true;
+      } else {
+        cartItemsDiv.innerHTML = cart.map((item, index) => `
+          <div class="cart-item" style="margin-bottom: 0.75rem;">
+            <div style="display: flex; align-items: flex-start; justify-content: space-between;">
+              <div style="display: flex; align-items: center; gap: 0.75rem;">
+                <img src="${item.service.image}" alt="${item.service.name}" style="width: 60px; height: 60px; object-fit: cover; border-radius: 0.5rem;">
+                <div>
+                  <h3 style="font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 1rem;">${item.service.name}</h3>
+                  <p style="color: var(--dark-gray); font-size: 0.8rem;">For ${item.petName} (${item.petType})</p>
+                  <p style="color: var(--dark-gray); font-size: 0.8rem;">${item.date} at ${item.time}</p>
+                  <p style="color: var(--dark-gray); font-size: 0.8rem;">${item.address}</p>
+                  ${item.addons.length > 0 ? `<p style="color: var(--dark-gray); font-size: 0.75rem;">Add-ons: ${item.addons.map(a => a.replace('-', ' ')).join(', ')}</p>` : ''}
+                </div>
+              </div>
+              <div style="text-align: right;">
+                <p style="font-weight: 700; color: var(--coral); font-size: 1.25rem;">$${item.service.price + item.addons.reduce((sum, a) => sum + (addonPrices[a] || 0), 0)}</p>
+                <button class="remove-btn" onclick="removeFromCart(${index})">Remove</button>
+              </div>
+            </div>
+          </div>
+        `).join('');
+        bookAnotherBtn.classList.remove('hidden');
+        confirmBtn.disabled = false;
+      }
+
+      updateTotals();
+    }
+
+    // Remove from cart
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      updateCartUI();
+      renderCart();
+    }
+
+    // Update totals
+    function updateTotals() {
+      const servicesTotal = cart.reduce((sum, item) => sum + item.service.price, 0);
+      const addonsTotal = cart.reduce((sum, item) => sum + item.addons.reduce((a, addon) => a + (addonPrices[addon] || 0), 0), 0);
+      const grandTotal = servicesTotal + addonsTotal;
+
+      document.getElementById('servicesTotal').textContent = '$' + servicesTotal;
+      document.getElementById('addonsTotal').textContent = '$' + addonsTotal;
+      document.getElementById('grandTotal').textContent = '$' + grandTotal;
+    }
+
+    // Confirm booking
+    function confirmBooking() {
+      alert('Thank you for your booking! We will contact you shortly to confirm your appointment at (289) 544-3231.');
+      cart = [];
+      updateCartUI();
+      showView('home');
+    }
+  </script>
+</body>
+</html>
